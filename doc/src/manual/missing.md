@@ -427,3 +427,12 @@ true
 julia> any([false, missing])
 missing
 ```
+
+## Summary of `missing` Behavior in `Base`
+
+Most `Base` functions propagate `missing` values, while a few have specialized behavior:
+
+- **Predicates and utilities**: [`ismissing`](@ref) returns `true` for `missing` and `false` otherwise; [`coalesce`](@ref) returns the first non-`missing` argument; [`skipmissing`](@ref) returns an iterator over non-`missing` elements.
+- **Equality and ordering**: `==`, `!=`, `<`, `>`, `<=`, `>=` propagate `missing` (returning `missing`), whereas [`isequal`](@ref) and [`isless`](@ref) always return a `Bool` (`missing` is considered equal to `missing` and greater than any non-`missing` value).
+- **Logical operators and reductions**: `&`, `|`, `xor`, [`any`](@ref), and [`all`](@ref) follow three-valued logic.
+- **Arithmetic and reductions**: Standard arithmetic (`+`, `-`, `*`, `/`, etc.) and reductions such as [`sum`](@ref), [`prod`](@ref), [`minimum`](@ref), and [`maximum`](@ref) propagate `missing` (wrap the input in [`skipmissing`](@ref) to ignore `missing` values).
