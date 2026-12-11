@@ -6430,6 +6430,9 @@ static jl_cgval_t emit_call_specfun_other(jl_codectx_t &ctx, bool is_opaque_clos
     return retval;
 }
 
+// Threshold for switching to a packed/array calling convention for large argument counts (#44417).
+[[maybe_unused]] static constexpr size_t MAX_SPECSIG_ARGS = 32;
+
 static jl_cgval_t emit_call_specfun_other(jl_codectx_t &ctx, bool is_opaque_closure, jl_value_t *specTypes, jl_value_t *jlretty, llvm::Value *callee, StringRef specFunctionObject,
                                           ArrayRef<jl_cgval_t> argv, size_t nargs, jl_returninfo_t::CallingConv *cc, unsigned *nreturn_roots, jl_value_t *inferred_retty,
                                           uint32_t effects = 0) JL_CANSAFEPOINT
