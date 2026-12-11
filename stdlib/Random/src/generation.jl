@@ -610,3 +610,8 @@ end
         :(@inbounds return sp[][rand(rng, sp.data)])
     end
 end
+
+Sampler(::Type{RNG}, z::Base.Iterators.ProductIterator, n::Repetition) where {RNG<:AbstractRNG} =
+    SamplerTag{typeof(z)}(map(x -> Sampler(RNG, x, n), z.iterators))
+
+rand(r::AbstractRNG, z::SamplerTag{<:Base.Iterators.ProductIterator}) = map(x -> rand(r, x), z.data)
