@@ -2013,14 +2013,13 @@ getindex(p::Pipe, key::Int) = key == 1 ? p.out : key == 2 ? p.in : throw(KeyErro
 """
     redirect_stdout([stream]) -> stream
 
-Create a pipe to which all C and Julia level [`stdout`](@ref) output
-will be redirected. Return a stream representing the pipe ends.
-Data written to [`stdout`](@ref) may now be read from the `rd` end of
-the pipe.
+Redirect all C and Julia level [`stdout`](@ref) output to `stream` (and return `stream`).
+If `stream` is omitted, create a new pipe and return `(rd, wr)`, where data written
+to [`stdout`](@ref) can be read from `rd` (and `wr` is the write end).
 
 !!! note
-    `stream` must be a compatible objects, such as an `IOStream`, `TTY`,
-    [`Pipe`](@ref), socket, or `devnull`.
+    `stream` must be a compatible object, such as an `IOStream`, `TTY`,
+    [`Pipe`](@ref), socket, or `devnull` (in-memory buffers like `IOBuffer` are not supported).
 
 See also [`redirect_stdio`](@ref).
 """
