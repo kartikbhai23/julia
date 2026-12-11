@@ -168,6 +168,8 @@ struct Enumerate{I}
     from::Int
 end
 
+Base.filter(f, e::Enumerate) = collect(filter(f, e))
+
 """
     enumerate(iter; from=1)
 
