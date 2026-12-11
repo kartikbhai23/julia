@@ -1789,7 +1789,9 @@ function setup_interface(
     b = mode_base_keymaps
     prepend!(b, extra_repl_keymap)
 
-    shell_mode.keymap_dict = help_mode.keymap_dict = dummy_pkg_mode.keymap_dict = LineEdit.keymap(b)
+    shell_keymap = Dict{Any,Any}(']' => repl_keymap[']'])
+    shell_mode.keymap_dict = LineEdit.keymap([shell_keymap; b])
+    help_mode.keymap_dict = dummy_pkg_mode.keymap_dict = LineEdit.keymap(b)
 
     allprompts = LineEdit.TextInterface[julia_prompt, shell_mode, help_mode, dummy_pkg_mode, prefix_prompt]
     return ModalInterface(allprompts)
