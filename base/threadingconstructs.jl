@@ -926,3 +926,17 @@ function foreach end
 abstract type AbstractSchedule end
 struct StaticSchedule <: AbstractSchedule end
 struct FairSchedule <: AbstractSchedule end
+
+"""
+    Threads.@once expr
+
+Execute `expr` at most once per process in a thread-safe manner, returning its result.
+Subsequent calls return the cached result of the first execution without re-evaluating `expr`.
+
+See also [`Base.OncePerProcess`](@ref).
+"""
+macro once(ex)
+    once_var = gensym(:once)
+    Core.eval(__module__, :(const $once_var = Base.OncePerProcess(() -> $ex)))
+    :($once_var())
+end
