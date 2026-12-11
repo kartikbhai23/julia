@@ -306,7 +306,8 @@ rand(rng, ::Type{Union{}}, slurp...) = throw(MethodError(rand, (rng, Union{}, sl
 
 
 ### UnsafeView
-# internal array-like type to circumvent the lack of flexibility with reinterpret
+# Internal unexported array-like type to circumvent the lack of flexibility with reinterpret.
+# Not part of the public API; prefer `unsafe_wrap(Array, ptr, len)` in user code (#36718).
 
 struct UnsafeView{T} <: DenseArray{T,1}
     ptr::Ptr{T}
